@@ -1,0 +1,26 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+
+# Test & coverage artifacts
+playwright-report/
+test-results/
+
+# Internal workspace & host files
+PROJECT.md
+TEST_INFRA.md
+TEST_READY.md
+.agents/
+.android/
+.cache/
+.config/
+.gemini/
+.gradle/
+.local/
+.npm/
+.bash_logout
+.bashrc
+.gitconfig
+.profile
+*.log
+.DS_Store

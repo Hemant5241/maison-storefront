@@ -1,0 +1,33 @@
+@theme {
+  --color-ivory: #FAF7F2;
+  --color-cream: #F3EDE3;
+  --color-alabaster: #FFFDF9;
+  --color-ink: #1C1917;
+  --color-ink-muted: #57534E;
+  --color-border: #E5DDD0;
+
+  --color-coral: #E86A58;
+  --color-coral-soft: #FCECE9;
+  --color-lavender: #A992D8;
+  --color-lavender-soft: #F3EFFB;
+  --color-cobalt: #2248B8;
+  --color-cobalt-soft: #E9EEFA;
+  --color-butter: #F4D35E;
+  --color-butter-soft: #FDF8E1;
+
+  --color-success: #2F6F4E;
+  --color-warning: #B45309;
+  --color-error: #B91C1C;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --maison-container-max: 1360px;
+  --maison-radius-card: 2px;
+  --maison-radius-pill: 9999px;
+  --maison-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --maison-shadow-subtle: 0 8px 30px -12px rgba(28, 25, 23, 0.08);
+  --maison-shadow-overlay: 0 24px 60px -16px rgba(28, 25, 23, 0.18);
+}

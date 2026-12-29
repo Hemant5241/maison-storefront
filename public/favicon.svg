@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MAISON monogram">
+  <rect width="64" height="64" rx="12" fill="#1C1917" />
+  <rect x="4.5" y="4.5" width="55" height="55" rx="9" fill="none" stroke="#FAF7F2" stroke-opacity="0.16" stroke-width="1" />
+  <path
+    d="M16 45V19h4.6L32 36.2 43.4 19H48v26h-4.2V26.4L33.2 42.3h-2.4L20.2 26.4V45H16Z"
+    fill="#FAF7F2"
+  />
+  <circle cx="51" cy="14" r="3.5" fill="#E86A58" />
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="MAISON Editorial Placeholder">
+  <rect width="800" height="1000" fill="#F3EDE3" />
+  <rect x="32" y="32" width="736" height="936" fill="none" stroke="#E5DDD0" stroke-width="2" />
+  <circle cx="400" cy="430" r="96" fill="#FCECE9" stroke="#E86A58" stroke-width="1.5" />
+  <text
+    x="400"
+    y="444"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="42"
+    letter-spacing="10"
+    fill="#1C1917"
+  >
+    MAISON
+  </text>
+  <text
+    x="400"
+    y="568"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="14"
+    letter-spacing="4"
+    fill="#57534E"
+  >
+    ATELIER ARCHIVE
+  </text>
+</svg>
