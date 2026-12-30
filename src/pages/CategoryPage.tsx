@@ -14,7 +14,7 @@ import { useProductFilters } from '../hooks/useProductFilters';
 export function CategoryPage() {
   const { slug } = useParams<{ slug: string }>();
   const category = getCategoryBySlug(slug);
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(true);
 
   const {
     filters,
@@ -55,7 +55,7 @@ export function CategoryPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[var(--maison-container-max)] px-4 py-8 sm:px-6 sm:py-12 lg:px-10">
+    <div className="mx-auto max-w-[var(--maison-container-max)] px-4 py-6 sm:px-6 sm:py-10 lg:px-10">
       <Breadcrumb
         items={[
           { label: 'Home', to: '/' },
@@ -65,20 +65,20 @@ export function CategoryPage() {
       />
 
       {/* Editorial Category Banner */}
-      <section className="mt-5 grid grid-cols-1 items-center gap-6 border border-border bg-alabaster p-5 sm:p-7 lg:grid-cols-12">
+      <section className="mt-4 grid grid-cols-1 items-center gap-5 border border-border bg-alabaster p-5 sm:p-7 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <Badge variant={category.accent} size="sm">
             {category.tagline}
           </Badge>
-          <h1 className="mt-3 font-editorial text-4xl font-medium text-ink sm:text-5xl">
+          <h1 className="mt-2.5 font-editorial text-4xl font-medium text-ink sm:text-5xl">
             {category.name}
           </h1>
-          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
             {category.description}
           </p>
         </div>
         <div className="lg:col-span-4">
-          <div className="mx-auto max-w-[240px] border border-border bg-cream p-1.5 lg:ml-auto lg:mr-0">
+          <div className="mx-auto max-w-[220px] border border-border bg-cream p-1.5 lg:ml-auto lg:mr-0">
             <EditorialImage
               src={category.image}
               alt={category.alt}
@@ -90,7 +90,7 @@ export function CategoryPage() {
         </div>
       </section>
 
-      <div className="mt-8 flex min-w-0 flex-wrap items-center justify-between gap-2.5 border-b border-border pb-4">
+      <div className="mt-6 flex min-w-0 flex-wrap items-center justify-between gap-2.5 border-b border-border pb-4">
         <p
           data-testid="product-count"
           className="tabular-nums text-xs font-medium uppercase tracking-[0.14em] text-ink-muted"
@@ -103,17 +103,18 @@ export function CategoryPage() {
         <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => setMobileFiltersOpen((prev) => !prev)}
-            aria-expanded={mobileFiltersOpen}
-            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-alabaster px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink md:hidden"
+            onClick={() => setFiltersOpen((prev) => !prev)}
+            aria-expanded={filtersOpen}
+            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-alabaster px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink"
           >
-            {mobileFiltersOpen ? (
+            {filtersOpen ? (
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             ) : (
               <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
             )}
             <span>
-              Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+              {filtersOpen ? 'Hide Filters' : 'Filters'}
+              {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
             </span>
           </button>
 
@@ -121,34 +122,28 @@ export function CategoryPage() {
         </div>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-12">
-        <div
-          className={`${
-            mobileFiltersOpen ? 'block' : 'hidden'
-          } md:col-span-4 md:block lg:col-span-3`}
-        >
-          <div className="md:sticky md:top-24">
-            <ProductFilters
-              filters={filters}
-              activeFilterCount={activeFilterCount}
-              hideCategoryFilter
-              onQueryChange={setQuery}
-              onToggleCategory={toggleCategory}
-              onToggleColor={toggleColor}
-              onToggleSize={toggleSize}
-              onMaxPriceChange={setMaxPrice}
-              onReset={resetFilters}
-            />
-          </div>
-        </div>
-
-        <div className="md:col-span-8 lg:col-span-9">
-          <ProductGrid
-            products={filteredProducts}
-            columns={3}
-            onResetFilters={resetFilters}
+      {filtersOpen ? (
+        <div className="mt-5">
+          <ProductFilters
+            filters={filters}
+            activeFilterCount={activeFilterCount}
+            hideCategoryFilter
+            onQueryChange={setQuery}
+            onToggleCategory={toggleCategory}
+            onToggleColor={toggleColor}
+            onToggleSize={toggleSize}
+            onMaxPriceChange={setMaxPrice}
+            onReset={resetFilters}
           />
         </div>
+      ) : null}
+
+      <div className="mt-7">
+        <ProductGrid
+          products={filteredProducts}
+          columns={4}
+          onResetFilters={resetFilters}
+        />
       </div>
     </div>
   );
