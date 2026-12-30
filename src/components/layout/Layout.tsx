@@ -67,6 +67,7 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-ivory text-ink">
+      <div aria-hidden="true" className="maison-scroll-progress" />
       <RouteChangeHandler />
 
       <div

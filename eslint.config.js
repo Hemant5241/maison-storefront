@@ -5,7 +5,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['dist', 'e2e', 'playwright-report', 'test-results']),
+  globalIgnores(['dist', 'e2e', 'playwright-report', 'test-results', 'Hemant5241']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -18,6 +18,9 @@ export default defineConfig([
     ],
     languageOptions: {
       ecmaVersion: 2023,
+      parserOptions: {
+        tsconfigRootDir: import.meta.dirname,
+      },
     },
   },
 ]);

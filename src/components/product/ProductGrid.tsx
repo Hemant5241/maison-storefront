@@ -1,6 +1,8 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import type { Product } from '../../types';
 import { Button } from '../ui/Button';
+import { EDITORIAL_EASE } from '../ui/motionTokens';
 import { ProductCard } from './ProductCard';
 
 export interface ProductGridProps {
@@ -14,6 +16,8 @@ export function ProductGrid({
   columns = 3,
   onResetFilters,
 }: ProductGridProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center border border-border bg-alabaster px-6 py-16 text-center">
@@ -48,7 +52,22 @@ export function ProductGrid({
   return (
     <div className={`grid ${gridCols}`}>
       {products.map((product, index) => (
-        <ProductCard key={product.id} product={product} priority={index < 3} />
+        <motion.div
+          key={product.id}
+          layout={!shouldReduceMotion}
+          initial={{
+            opacity: shouldReduceMotion ? 1 : 0,
+            y: shouldReduceMotion ? 0 : 12,
+          }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: shouldReduceMotion ? 0.01 : 0.28,
+            delay: shouldReduceMotion ? 0 : Math.min(index * 0.03, 0.24),
+            ease: EDITORIAL_EASE,
+          }}
+        >
+          <ProductCard product={product} priority={index < 3} />
+        </motion.div>
       ))}
     </div>
   );

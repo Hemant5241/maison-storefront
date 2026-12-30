@@ -13,9 +13,14 @@ import { EDITORIAL_EASE } from '../ui/motionTokens';
 export interface ProductCardProps {
   product: Product;
   priority?: boolean;
+  className?: string;
 }
 
-export function ProductCard({ product, priority = false }: ProductCardProps) {
+export function ProductCard({
+  product,
+  priority = false,
+  className = '',
+}: ProductCardProps) {
   const { addItem } = useCart();
   const { isWishlisted, toggleWishlist } = useWishlist();
   const { openQuickView } = useUI();
@@ -43,10 +48,16 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   return (
     <motion.article
       data-testid="product-card"
-      whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-      transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
-      className="group relative flex h-full flex-col border border-border bg-alabaster transition-colors hover:border-ink/40"
+      whileHover={shouldReduceMotion ? undefined : { y: -5 }}
+      transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+      className={`group relative flex h-full flex-col border border-border bg-alabaster transition-colors duration-300 hover:border-ink ${className}`.trim()}
     >
+      {/* Top animated accent line on hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 z-20 h-[2px] w-full origin-left scale-x-0 bg-cobalt transition-transform duration-300 ease-out group-hover:scale-x-100"
+      />
+
       {/* Image frame */}
       <div className="relative overflow-hidden bg-cream">
         <Link
@@ -65,7 +76,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
               imgClassName={
                 shouldReduceMotion
                   ? ''
-                  : 'transition-transform duration-700 ease-out group-hover:scale-[1.035]'
+                  : 'transition-transform duration-700 ease-out group-hover:scale-[1.06]'
               }
             />
             {secondaryImage ? (
@@ -108,15 +119,15 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             }
             aria-pressed={wishlisted}
             onClick={() => toggleWishlist(product.id)}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.85 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.82 }}
             animate={
               shouldReduceMotion
                 ? undefined
                 : wishlisted
-                  ? { scale: [1, 1.18, 1] }
+                  ? { scale: [1, 1.22, 1] }
                   : { scale: 1 }
             }
-            transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+            transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
             className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-cobalt focus-visible:outline-offset-2 ${
               wishlisted
                 ? 'border-coral bg-coral text-ink'
@@ -129,15 +140,17 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             />
           </motion.button>
 
-          <button
+          <motion.button
             type="button"
             data-testid="product-card-quickview-btn"
             aria-label={`Quick view ${product.name}`}
             onClick={() => openQuickView(product)}
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
             className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border bg-ivory/95 text-ink transition-colors hover:border-ink hover:bg-ivory focus-visible:outline-2 focus-visible:outline-cobalt focus-visible:outline-offset-2"
           >
             <Eye className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </motion.button>
         </div>
       </div>
 
@@ -189,11 +202,14 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             ) : null}
           </div>
 
-          <button
+          <motion.button
             type="button"
             data-testid="product-card-add-btn"
             disabled={isOutOfStock}
             onClick={() => addItem(product, { openDrawer: true })}
+            whileTap={
+              isOutOfStock || shouldReduceMotion ? undefined : { scale: 0.94 }
+            }
             aria-label={
               isOutOfStock
                 ? `${product.name} is out of stock`
@@ -202,12 +218,12 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium tracking-[0.06em] transition-colors focus-visible:outline-2 focus-visible:outline-cobalt focus-visible:outline-offset-2 ${
               isOutOfStock
                 ? 'cursor-not-allowed border-border bg-cream text-ink-muted opacity-70'
-                : 'cursor-pointer border-ink bg-ink text-ivory hover:bg-cobalt hover:border-cobalt'
+                : 'cursor-pointer border-ink bg-ink text-ivory hover:border-cobalt hover:bg-cobalt'
             }`}
           >
             <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{isOutOfStock ? 'Out of Stock' : 'Add'}</span>
-          </button>
+          </motion.button>
         </div>
       </div>
     </motion.article>
